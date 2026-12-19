@@ -1,0 +1,6 @@
+{
+  "name": "Astra Sero OS",
+  "description": "Flagship Neural Intelligence OS web workspace featuring Velvet Obsidian liquid glass aesthetics, multi-model Gemini engine with silent failover, Astra Cores, Astra Lab, Astra Spark brain games, and Vault.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

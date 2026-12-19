@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public, non-PII creator profile stored in Firestore for authenticated Astra Sero OS users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown inside the workspace.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL from Google OAuth.",
+          "maxLength": 512
+        },
+        "referralCode": {
+          "type": "string",
+          "description": "Personal ASTRA-XXXX referral code.",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "referralCode", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Owner-isolated PII account metadata (email and sign-in provider), strictly separated from public profile documents.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the parent user document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address matching request.auth.token.email.",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "description": "Authentication provider used to verify the account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account record was last updated."
+        }
+      },
+      "required": ["uid", "email", "provider", "createdAt", "updatedAt"]
+    },
+    "UserWorkspaceSlice": {
+      "title": "UserWorkspaceSlice",
+      "description": "Owner-only synced workspace state slice (chats, projects, kanban, cores, vault, spark) stored as compact native maps and bounded lists under /users/{userId}/workspace/{sliceId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the parent user document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slice": {
+          "type": "string",
+          "enum": ["chats", "projects", "kanban", "cores", "vault", "spark"],
+          "description": "Workspace state slice identifier matching the document ID."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of native map records for list slices (<= 250 entries); empty array for spark progress."
+        },
+        "data": {
+          "type": "object",
+          "description": "Compact native map for non-list slices such as Astra Spark arcade level progress."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Schema version integer (1..10) for forward-compatible client migrations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the slice was first synced."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the slice was last updated."
+        }
+      },
+      "required": ["uid", "slice", "items", "data", "schemaVersion", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin roster document managed exclusively out-of-band; never writable by client SDKs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Owner-only non-PII profile metadata for authenticated users."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Strictly isolated PII subcollection (docId = 'account') readable and writable only by the verified owner or admin."
+    },
+    "/users/{userId}/workspace/{sliceId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceSlice" },
+      "description": "Owner-only synced workspace state slices (chats, projects, kanban, cores, vault, spark) with localStorage offline cache."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin lookup collection; client writes are unconditionally denied."
+    }
+  }
+}

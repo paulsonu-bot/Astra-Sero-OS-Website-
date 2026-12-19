@@ -1,0 +1,158 @@
+import type { SlashCategory, SlashCommand } from './types';
+
+export const SLASH_CATEGORIES: SlashCategory[] = [
+  'Study',
+  'Creators & Video',
+  'Docs & Export',
+  'Coding & Dev',
+  'Business & Career',
+  'Daily Life',
+  'Admin',
+];
+
+type CompactHack = [
+  command: string,
+  label: string,
+  category: SlashCategory,
+  description: string,
+  directive: string,
+  actionRoute?: SlashCommand['actionRoute'],
+  secret?: boolean,
+];
+
+const COMPACT_HACKS: CompactHack[] = [
+  // ======================== 1. STUDY (18) ========================
+  ['/stickynotes', 'Study Sticky Notes', 'Study', 'Generate crisp visual sticky-note board PNG.', 'Generate clean study sticky notes for this topic.', 'photo'],
+  ['/mcq', 'Exam MCQ Drill', 'Study', '10 exam-grade MCQs with explanations & answer key.', 'Build a 10-question exam-standard MCQ drill (options A-D), followed by a clearly separated Answer Key with 1-line explanations.'],
+  ['/flashcards', 'Memory Flashcards', 'Study', 'Spaced-repetition Q&A table + mnemonics.', 'Convert this topic into 12 high-yield flashcards in a Markdown table (`| # | Cue / Question | Crisp Answer |`) plus 3 memory mnemonics.'],
+  ['/eli5', 'Explain Simply', 'Study', 'Zero-jargon intuition with one vivid analogy.', 'Explain this clearly so a 10-year-old grasps it completely using one vivid real-world analogy and zero jargon.'],
+  ['/mindmap', 'Concept Mind Map', 'Study', 'Hierarchical ASCII/Markdown concept tree.', 'Organize this subject into a branching hierarchical Markdown mind map from core theorem down to sub-examples and exceptions.'],
+  ['/timeline', 'Historical Timeline', 'Study', 'Chronological dates, actors & turning points.', 'Construct a razor-sharp chronological timeline table (`| Year/Date | Event | Key Figure | Impact |`) highlighting pivotal turning points.'],
+  ['/cheatsheet', '1-Page Cheat Sheet', 'Study', 'High-density exam revision formulas & traps.', 'Compress the entire topic into a dense 1-page Exam Cheat Sheet covering core formulas, definitions, comparisons, and top exam traps.'],
+  ['/upsc', 'UPSC GS Framework', 'Study', 'Intro, Prelims facts, Mains GS dimensions & Way Forward.', 'Answer in structured UPSC CSE Mains format: Context Intro, Constitutional/Economic/Social dimensions, Data points, Challenges, and Balanced Way Forward.'],
+  ['/jee', 'JEE Concept & Derive', 'Study', 'First-principles derivation + tricky numerical solve.', 'Solve from first principles: state core physical/math laws, derive cleanly step-by-step, verify dimensions, and flag common sign traps.'],
+  ['/neet', 'NEET NCERT Line-by-Line', 'Study', 'NCERT high-yield points, exceptions & assertion-reason.', 'Extract every NCERT-critical fact, biological pathway, exception, and Assertion-Reason pair tested in NEET.'],
+  ['/cbse', 'CBSE Board 5-Marker', 'Study', 'Full-marks board answer structure with underlined keywords.', 'Write a board-exam 5-mark model answer with crisp numbered subheadings, labeled diagram cues, and bolded examiner keywords.'],
+  ['/feynman', 'Feynman Mastery Test', 'Study', 'Teach simply, expose gaps, refine understanding.', 'Apply the Feynman Technique: (1) plain intuition, (2) pinpoint conceptual gaps, (3) tighten mechanics with concrete examples.'],
+  ['/compare', 'Side-by-Side Compare', 'Study', 'Structured difference matrix across key dimensions.', 'Build a detailed Markdown comparison table (`| Dimension | Option A | Option B |`) with verdict at the end.'],
+  ['/essay', 'Editorial Essay', 'Study', 'Compelling thesis, multi-angle body & memorable close.', 'Draft a cohesive editorial essay with an arresting hook, balanced thematic paragraphs, real examples, and a resonant conclusion.'],
+  ['/mnemonic', 'Memory Hooks', 'Study', 'Catchy acronyms & visual story pegs for fast recall.', 'Invent 5 unforgettable acronym/story mnemonics to lock complex lists, dates, or sequences into long-term memory.'],
+  ['/viva', 'Viva Voce Grill', 'Study', 'Likely examiner cross-questions + model verbal answers.', 'List 8 sharp Viva Voce examiner questions ordered from basic to tricky, paired with crisp 2-sentence spoken model answers.'],
+  ['/labreport', 'Science Lab Report', 'Study', 'Aim, Apparatus, Theory, Observation Table & Precautions.', 'Format a complete Science Lab Report (`Aim`, `Theory & Formula`, `Observation Table`, `Result`, `Sources of Error & Precautions`).'],
+  ['/solve', 'Step-by-Step Solver', 'Study', 'Methodical numbered working + verification check.', 'Solve methodically showing every intermediate step, formula substitution, unit check, and final boxed answer.'],
+
+  // ======================== 2. CREATORS & VIDEO (18) ========================
+  ['/photo', 'Astra Vision Photo', 'Creators & Video', 'Generate HD visual poster/photo in Photo Studio.', 'Generate an ultra-detailed HD image.', 'photo'],
+  ['/video', 'Motion Reel Studio', 'Creators & Video', 'Launch 60s Motion Reel & Vault compositor.', 'Open Video Studio to build a Motion Reel.', 'video'],
+  ['/music', 'Astra Sonic Track', 'Creators & Video', 'Compose custom beat/soundtrack + WAV download.', 'Open Music Studio to compose a track.', 'music'],
+  ['/vault', 'Astra Vault (5,000+)', 'Creators & Video', 'Browse live Transitions, Flares, Fonts & Stock Drive.', 'Browse Astra Vault assets.', 'vault'],
+  ['/yt-audit', 'YouTube Channel Audit', 'Creators & Video', 'Live YouTube Data API lookup + NI retention audit.', 'Audit this YouTube channel or video live.', 'youtube-audit'],
+  ['/hook', '5 Viral Hooks', 'Creators & Video', 'Curiosity, contrarian & high-retention cold opens.', 'Generate 5 scroll-stopping hooks (first 3 seconds) across curiosity gap, data shock, visual contrast, bold contrarian claim, and cold open story.'],
+  ['/reel-script', '60s Reel / Shorts Script', 'Creators & Video', 'Timed beats with visual cues, SFX & CTA.', 'Write a tight 60-second vertical Reel/Shorts script with `[0:00-0:03 HOOK]`, `[VISUAL CUE]`, `[VAULT OVERLAY/SFX]`, `[VALUE]`, and `[CTA]`.'],
+  ['/docu-script', 'Documentary Script', 'Creators & Video', 'Broadcast pacing, tension arcs & shot list.', 'Write a documentary cold-open & act script with `[NARRATION]`, `[B-ROLL SHOT]`, `[SFX BEAT]`, and `[PACING NOTE]`.'],
+  ['/thumbnail', 'CTR Thumbnail Brief', 'Creators & Video', '3 high-CTR visual concepts + max 3-word text.', 'Design 3 high-CTR YouTube thumbnail concepts specifying foreground emotion, background contrast, focal triangle, and max 3-word punchy text.'],
+  ['/titles', '10 Clickworthy Titles', 'Creators & Video', 'High-CTR YouTube titles avoiding cheap clickbait.', 'Write 10 high-CTR YouTube video titles calibrated for curiosity + clarity (under 58 characters each), ranked by strongest psychological trigger.'],
+  ['/alightxml', 'Alight Motion XML', 'Creators & Video', 'Motion keyframe preset & XML storyboard guide.', 'Design an Alight Motion reel keyframe sequence (null layers, overshoot easing, shake intensities, glow passes) ready for XML export.'],
+  ['/capcut', 'CapCut Retention Cut', 'Creators & Video', 'CapCut timeline pacing, auto-captions & B-roll beats.', 'Plan a high-retention CapCut edit sheet detailing J/L cuts, 2.5s visual pattern interrupts, caption emphasis colors, and whoosh/flare cues.'],
+  ['/ae-script', 'After Effects Script', 'Creators & Video', 'ExtendScript (.jsx) automation & MOGRT timing.', 'Write an Adobe After Effects ExtendScript (`.jsx`) snippet inside a fenced code block that automates clean title/shape layers and easing keyframes.'],
+  ['/captions', 'Hinglish Viral Captions', 'Creators & Video', 'IG/YouTube captions + 12 targeted discovery tags.', 'Write 3 engaging social captions (short punch, storytelling, save-worthy) plus 12 niche hashtags ordered high-to-specific.'],
+  ['/broll', 'B-Roll & Overlay Shot List', 'Creators & Video', 'Cinematic shot list + recommended flare/transition types.', 'Create a shot-by-shot B-Roll & overlay list specifying lens framing, camera motion, lighting flares, and transition style for every beat.'],
+  ['/sponsor', 'Brand Sponsorship Pitch', 'Creators & Video', 'Creator media-kit email pitch with deliverable tiers.', 'Draft a concise, high-converting brand sponsorship pitch email highlighting audience fit, integration ideas, and clear CTA.'],
+  ['/repurpose', '1-to-5 Content Repurpose', 'Creators & Video', 'Turn 1 video/article into Shorts, Carousel, Thread & Email.', 'Repurpose this core idea into 5 assets: (1) 45s Short script, (2) 7-slide Carousel, (3) Thread, (4) LinkedIn post, (5) Newsletter blurb.'],
+  ['/podcast', 'Podcast Episode Outline', 'Creators & Video', 'Host intro, deep guest questions & viral clip markers.', 'Structure a 45-minute podcast episode with cold open teaser, 8 layered guest questions, counter-take prompt, and 3 clip-worthy moments.'],
+
+  // ======================== 3. DOCS & EXPORT (14) ========================
+  ['/pdf', 'Create Real PDF', 'Docs & Export', 'Complete publication-grade guide + 1-tap .PDF export.', 'Create a comprehensive, richly structured multi-section guide with ## headings, bullet points, key facts, and end with `[ASTRA_EXPORT: type=pdf title="Astra_Guide"]`.'],
+  ['/pptx', 'Create 16:9 Slide Deck', 'Docs & Export', '8–10 structured slides + 1-tap .PPTX PowerPoint download.', 'Write an 8-slide presentation using `## Slide 1: Slide Title` format with 4–5 crisp bullet points per slide, and end with `[ASTRA_EXPORT: type=pptx title="Astra_Presentation"]`.'],
+  ['/excel', 'Create Real Excel (.xlsx)', 'Docs & Export', 'Clean structured multi-row spreadsheet + .XLSX download.', 'Build a thorough, realistic multi-column Markdown pipe table (`| Column | ... |`) with formulas/totals notes, and end with `[ASTRA_EXPORT: type=xlsx title="Astra_Sheet"]`.'],
+  ['/csv', 'Export Clean CSV', 'Docs & Export', 'Comma-separated structured dataset ready for import.', 'Output a clean, normalized Markdown table and downloadable CSV dataset (`[ASTRA_EXPORT: type=xlsx title="Astra_Data"]`) with zero broken delimiters.'],
+  ['/summarize', 'Executive Summary', 'Docs & Export', 'TL;DR, 5 key insights & immediate action items.', 'Distill this into: (1) 2-line TL;DR, (2) Top 5 Key Insights, (3) Numbers/Dates table if present, and (4) Concrete Next Actions.'],
+  ['/checklist', 'Action Checklist', 'Docs & Export', 'Interactive step-by-step `- [ ]` task list.', 'Convert this into a sequential Markdown checklist using `- [ ]` checkboxes grouped by phase from setup to final verification.'],
+  ['/sop', 'Standard Operating Procedure', 'Docs & Export', 'Owner, prerequisites, numbered steps & QA sign-off.', 'Draft a production SOP document (`Purpose`, `Prerequisites`, `Step-by-Step Procedure`, `Edge Cases`, `Verification Checklist`) + `[ASTRA_EXPORT: type=pdf title="Astra_SOP"]`.'],
+  ['/meeting', 'Meeting Minutes (MoM)', 'Docs & Export', 'Decisions locked, action owners table & deadlines.', 'Format crisp Minutes of Meeting: Agenda Summary, Key Decisions, Markdown Action Table (`| Owner | Deliverable | Due | Status |`), and Open Risks.'],
+  ['/prd', 'Product Spec (PRD)', 'Docs & Export', 'Problem, user flows, acceptance criteria & non-goals.', 'Author a razor-sharp Product Requirements Document (`Problem`, `Target User`, `Core Stories`, `Acceptance Criteria`, `Metrics`, `Out of Scope`) + `[ASTRA_EXPORT: type=pdf title="Product_PRD"]`.'],
+  ['/report', 'Deep Research Report', 'Docs & Export', 'Executive report with tables, risks & downloadable PDF.', 'Write an authoritative structured research report with executive summary, evidence table, strategic options, recommendations, and `[ASTRA_EXPORT: type=pdf title="Research_Report"]`.'],
+  ['/contract', 'Freelance Agreement Draft', 'Docs & Export', 'Clean scope, payment milestones & IP clause template.', 'Draft a plain-English Freelance Services Agreement template covering Scope, Milestones, Revisions, IP Ownership, and Cancellation (with standard legal review disclaimer).'],
+  ['/press', 'Press Release', 'Docs & Export', 'AP-style headline, dateline, quote & boilerplate.', 'Write an editorial press release with sharp headline, subhead, city dateline, strong founder quote, key product bullets, and media contact block.'],
+  ['/rewrite', 'Editorial Polish', 'Docs & Export', 'Tighter cadence, active voice & zero fluff.', 'Rewrite the provided text to improve clarity, rhythm, active voice, and executive authority while preserving exact meaning.'],
+  ['/proofread', 'Grammar & Clarity Fix', 'Docs & Export', 'Fix typos, tone slips & list exact corrections.', 'Proofread carefully: output the corrected clean version first, followed by a concise bulleted list of what was tightened and why.'],
+
+  // ======================== 4. CODING & DEV (16) ========================
+  ['/debug', 'Root-Cause Debugger', 'Coding & Dev', 'Trace bug cause, edge case & drop-in patched code.', 'Act as principal engineer: diagnose (1) Exact Root Cause, (2) Trigger Condition, (3) Clean Patched Code in a fenced block, and (4) Regression check.'],
+  ['/refactor', 'Clean Code Refactor', 'Coding & Dev', 'Eliminate duplication, tighten types & readability.', 'Refactor this code for clarity, strict TypeScript/modular typing, zero side-effect surprises, and clean early returns.'],
+  ['/architect', 'System Architecture', 'Coding & Dev', 'Data models, API contracts, scaling & failure modes.', 'Design the complete system architecture: component diagram, API endpoints, database schema, caching/failover path, and failure recovery.'],
+  ['/api', 'REST / JSON Endpoint Spec', 'Coding & Dev', 'Route contracts, status codes, validation & curl.', 'Design clean API endpoints with request/response JSON schemas, auth/validation checks, exact error codes, and TypeScript handler code.'],
+  ['/sql', 'SQL Query & Index Tuning', 'Coding & Dev', 'Clean parameterized SQL + composite index strategy.', 'Write optimized parameterized SQL queries, explain execution plan bottlenecks, and recommend exact covering indexes.'],
+  ['/regex', 'Regex Builder & Tester', 'Coding & Dev', 'Exact pattern, token breakdown & match/fail cases.', 'Provide the exact Regular Expression, explain every token piece-by-piece, and show 3 matching + 3 non-matching test strings.'],
+  ['/test', 'Automated Unit Tests', 'Coding & Dev', 'Happy paths, boundary inputs & error assertions.', 'Write comprehensive unit tests covering normal flows, null/empty boundaries, malformed inputs, and error handling.'],
+  ['/security', 'App Security Audit', 'Coding & Dev', 'Spot injection, auth bypass, SSRF & secret leaks.', 'Audit ruthlessly for OWASP Top 10 issues (authz, XSS, SSRF, SQLi, secret exposure, race conditions) and supply exact hardened patches.'],
+  ['/perf', 'Latency & Bundle Audit', 'Coding & Dev', 'Cut N+1 calls, re-renders & heavy bundle bloat.', 'Identify CPU, memory, network waterfall, and bundle-size bottlenecks, ranked by highest speed gain per engineering hour.'],
+  ['/ts', 'Strict TypeScript Types', 'Coding & Dev', 'Eliminate `any` with discriminated unions & generics.', 'Replace loose types with strict idiomatic TypeScript interfaces, discriminated unions, and runtime type guards.'],
+  ['/tailwind', 'UI Component Craft', 'Coding & Dev', 'Accessible responsive HTML/React + Tailwind snippet.', 'Build a clean, accessible, responsive UI component using semantic HTML and Tailwind utility classes with keyboard & dark-mode support.'],
+  ['/git', 'Git Recovery & PR Brief', 'Coding & Dev', 'Safe git commands or crisp PR summary & test notes.', 'Provide exact non-destructive Git workflow commands (or a clean PR description with Summary, Changes, and Verification Checklist).'],
+  ['/docker', 'Container & Deploy Spec', 'Coding & Dev', 'Lean multi-stage Dockerfile & production env notes.', 'Generate a lean, non-root multi-stage Dockerfile and deployment healthcheck setup with zero baked-in secrets.'],
+  ['/algo', 'DSA Pattern & Complexity', 'Coding & Dev', 'Optimal Time/Space O(n) intuition + clean solution.', 'Solve this algorithm problem: (1) Brute-force baseline, (2) Optimal pattern insight, (3) Time & Space Big-O proof, and (4) Clean commented code.'],
+  ['/scrape-parse', 'Data Parser / Transform', 'Coding & Dev', 'Clean JSON/CSV/HTML extraction & normalization script.', 'Write a clean, resilient TypeScript/Python parser with schema validation and malformed-row handling.'],
+  ['/overdrive', 'Overdrive Engineering', 'Coding & Dev', 'Maximum-depth staff-engineer teardown & code.', 'ENGAGE OVERDRIVE MODE: Deliver exhaustive staff-level depth covering edge cases, benchmarks, invariants, and production code.', undefined, true],
+
+  // ======================== 5. BUSINESS & CAREER (16) ========================
+  ['/resume', 'ATS Resume Upgrade', 'Business & Career', 'Quantified X-Y-Z impact bullets & keyword audit.', 'Upgrade these resume bullets using strong action verbs and Google X-Y-Z metrics formula (`Accomplished X as measured by Y by doing Z`), plus highlight ATS gaps.'],
+  ['/coverletter', 'Sharp Cover Letter', 'Business & Career', 'Human, concise 3-paragraph role pitch.', 'Write a sharp, non-generic 220-word cover letter tying two concrete proof points directly to the company stage and role needs.'],
+  ['/interview', 'Mock Interview Prep', 'Business & Career', 'Tough role questions, STAR stories & red flags.', 'Run a targeted interview prep: 6 high-probability questions (technical + behavioral), STAR framework bullets, and 3 smart questions to ask back.'],
+  ['/pitchdeck', 'Startup Pitch Deck', 'Business & Career', '10-slide investor narrative + downloadable .PPTX.', 'Craft a sharp 10-slide investor deck (`Problem`, `Insight`, `Product`, `Traction`, `Market`, `Model`, `Moat`, `GTM`, `Team`, `Ask`) using `## Slide N: Title` + `[ASTRA_EXPORT: type=pptx title="Startup_Pitch_Deck"]`.'],
+  ['/pricing', 'Pricing & Tier Strategy', 'Business & Career', 'Value metric, 3-tier packaging & INR/USD anchoring.', 'Design a high-converting 3-tier pricing architecture (Free/Starter, Pro, Ultra/Enterprise) with anchor psychology, feature gates, and upgrade triggers.'],
+  ['/coldemail', 'B2B Cold Outreach', 'Business & Career', 'Under-90-word hyper-relevant email + 2 follow-ups.', 'Write 2 cold emails under 90 words each focused on a specific observable pain point, zero fluff, soft CTA, plus a 4-day bump follow-up.'],
+  ['/linkedin', 'LinkedIn Authority Post', 'Business & Career', 'Strong first 2 lines, clean spacing & discussion CTA.', 'Write a crisp, high-signal LinkedIn post with a curiosity opening line, 5 scannable insights from real execution, and an authentic closing question.'],
+  ['/roast', 'Brutal Teardown', 'Business & Career', 'Unfiltered critique exposing weak spots & fixes.', 'Give an honest, constructive teardown: expose the top 5 flaws/assumptions, why users bounce, and the sharpest fix for each.'],
+  ['/blueprint', 'Launch Blueprint', 'Business & Career', 'Phase 1–3 execution roadmap & immediate 3 moves.', 'Deliver a crisp Execution Blueprint: Objective, Core Architecture, 30/60/90-day milestones, Key Risks, and Next 3 Concrete Actions.'],
+  ['/swot', 'Strategic SWOT & Moat', 'Business & Career', 'Internal leverage, external threats & defensive moat.', 'Analyze Strengths, Weaknesses, Opportunities, Threats in a 2x2 Markdown matrix, then propose one asymmetric moat play.'],
+  ['/invoice', 'Freelance Invoice Sheet', 'Business & Career', 'Itemized billing table + tax/total .XLSX export.', 'Generate a clean itemized invoice/quote table (`| Item | Description | Qty | Rate | Amount |`) with Subtotal, GST/Tax row, Total Due, Payment Terms + `[ASTRA_EXPORT: type=xlsx title="Client_Invoice"]`.'],
+  ['/budget', 'Monthly Budget Planner', 'Business & Career', 'Income/expense tracker table + .XLSX spreadsheet.', 'Create a clean 50/30/20 or zero-based Monthly Budget & Runway spreadsheet table (`| Category | Planned | Actual | Variance | Notes |`) + `[ASTRA_EXPORT: type=xlsx title="Monthly_Budget"]`.'],
+  ['/okr', 'Quarterly OKRs', 'Business & Career', '3 measurable Objectives & numeric Key Results.', 'Draft crisp quarterly Objectives & Key Results (OKRs) where every Key Result has a baseline metric, target number, and owner cadence.'],
+  ['/negotiate', 'Salary / Deal Negotiation', 'Business & Career', 'Anchors, counter-scripts & walk-away leverage.', 'Map a practical negotiation playbook: target anchor, exact spoken/email counter-offer script, non-cash perks to trade, and calm pushback responses.'],
+  ['/gtm', 'Go-To-Market Launch Plan', 'Business & Career', 'Distribution channels, Week-1 spike & retention loop.', 'Build a concrete 14-day Go-To-Market launch plan tailored for zero/lean ad spend across organic hooks, communities, and referral loops.'],
+  ['/unit-econ', 'Unit Economics Check', 'Business & Career', 'CAC, LTV, gross margin & break-even sensitivity table.', 'Model unit economics cleanly: list assumptions, build a Markdown sensitivity table across conversion & churn rates, and flag break-even threshold.'],
+
+  // ======================== 6. DAILY LIFE (16) ========================
+  ['/translate', 'All-India Mirror Translate', 'Daily Life', 'Natural fluent translation across 14+ Indian & global languages.', 'Translate fluently preserving exact tone, idiom, and warmth (not robotic word-for-word), offering both native script and clean Hinglish/phonetic when helpful.'],
+  ['/hinglish', 'Natural Hinglish Rewrite', 'Daily Life', 'Sharp modern Indian Hinglish ready for chat/reels.', 'Rewrite in crisp, natural everyday Indian Hinglish (Latin script) that sounds authentic, confident, and effortless.'],
+  ['/hindi', 'Shuddh / Natural Hindi', 'Daily Life', 'Clean Devanagari Hindi with balanced tone.', 'Write fluent, natural Hindi in clean Devanagari script tuned for clarity and warmth.'],
+  ['/reply', 'Instant Reply Wingman', 'Daily Life', '3 reply options: Polite, Sharp, and Playful.', 'Given the incoming message or tricky situation, craft 3 ready-to-send replies: (1) Warm & Diplomatic, (2) Firm & Clear, (3) Witty & Playful.'],
+  ['/diet', 'Indian High-Protein Diet', 'Daily Life', 'Practical veg/non-veg Indian meals with macro table.', 'Build a practical Indian daily meal plan with home-kitchen staples, macro table (`| Meal | Food | Calories | Protein (g) |`), and quick prep swaps.'],
+  ['/workout', 'Gym / Home Workout Split', 'Daily Life', 'Sets, reps, progressive overload & form cues.', 'Design a clean weekly workout routine table (`| Exercise | Sets x Reps | Rest | Form Cue |`) matched to available equipment and recovery.'],
+  ['/travel', 'Day-by-Day Itinerary', 'Daily Life', 'Morning/afternoon/evening route, food & budget table.', 'Plan a realistic travel itinerary avoiding tourist bottlenecks, grouping spots geographically, plus a local food & budget estimate table.'],
+  ['/habit', '21-Day Habit Reset', 'Daily Life', 'Trigger, 2-minute friction cut & streak tracker.', 'Design a friction-proof 21-day habit blueprint using cue-craving-response triggers, 2-minute starter rule, and never-miss-twice recovery.'],
+  ['/sleep', 'Deep Sleep Protocol', 'Daily Life', 'Light, caffeine cutoff & 30-min wind-down checklist.', 'Build a science-backed evening wind-down and circadian reset checklist tailored to current schedule.'],
+  ['/gift', 'Thoughtful Gift Finder', 'Daily Life', '5 curated personalized gift ideas by budget.', 'Suggest 5 distinct, thoughtful gift ideas across budget tiers with why each hits emotionally and a 2-line card note for each.'],
+  ['/apology', 'Sincere Message Draft', 'Daily Life', 'Accountable, zero-excuse message to repair trust.', 'Draft a sincere, brief message taking clear ownership without defensiveness or over-explaining, inviting conversation on their terms.'],
+  ['/decision', 'First-Principles Decision', 'Daily Life', 'Regret-minimization matrix & reversible vs 1-way door.', 'Evaluate this life/career choice using Jeff Bezos Regret Minimization, 10/10/10 horizon, and reversible vs irreversible risk table.'],
+  ['/recipe', '20-Min Kitchen Recipe', 'Daily Life', 'Ingredients, spice timing & zero-waste swaps.', 'Give a fast, flavorful recipe with exact ingredient quantities, heat timing steps, and common pantry swaps.'],
+  ['/books', 'Book Action Distillation', 'Daily Life', 'Top 5 mental models & 7-day real-world experiment.', 'Distill the book into its 5 sharpest non-obvious ideas, 1 memorable quote concept, and a 7-day practical challenge.'],
+  ['/journal', 'Evening Clarity Prompts', 'Daily Life', '5 reflective questions to untangle overwhelm.', 'Provide 5 incisive journaling prompts to clear mental fog, separate controllables from noise, and pick tomorrow’s single priority.'],
+  ['/med-info', 'Plain-Language Health Read', 'Daily Life', 'Explain lab terms simply + doctor questions checklist.', 'Explain medical/lab terms in calm plain language, highlight questions to ask a licensed doctor, and include a clear safety disclaimer.'],
+
+  // ======================== 7. ADMIN & AGENT (8) ========================
+  ['/agent', 'Launch Agent Forge', 'Admin', 'Run 5-Stage Autonomous Agent Forge workflow.', 'Launch Autonomous Agent Forge.', 'agent'],
+  ['/verify', 'Fact & Logic Audit', 'Admin', 'Separate verified facts, inferences & weak claims.', 'Audit every claim rigorously: categorize Verified Facts, Likely Inferences, and Unverified Assumptions needing primary proof.'],
+  ['/clarify', 'Pinpoint Questions First', 'Admin', 'Ask 3 high-leverage clarifying questions before execution.', 'Before solving, ask 3 ultra-concise clarifying questions to lock exact constraints, plus state your recommended default.'],
+  ['/remix', '3-Format Remix', 'Admin', 'Executive brief, 60s spoken script & bullet summary.', 'Remix this input into 3 deliverables: (1) Executive Brief, (2) 60s Spoken Script, and (3) Crisp Takeaway Bullets.'],
+  ['/shadow', 'Red-Team Critique', 'Admin', 'Adversarial stress-test of failure vectors & blind spots.', 'ENGAGE RED-TEAM MODE: Challenge assumptions adversarially, surface hidden single points of failure, and provide exact mitigations.', undefined, true],
+  ['/script-engine', 'Cinema Script Engine', 'Admin', 'Broadcast documentary script with shot & pacing cues.', 'ENGAGE CINEMA SCRIPT ENGINE: Write a documentary narration script with `[VISUAL CUE]`, `[PACING]`, and `[AUDIO BEAT]` markers.', undefined, true],
+  ['/godmode', 'Commander Protocol', 'Admin', 'Unrestricted strategic clarity & zero preamble.', 'ENGAGE COMMANDER PROTOCOL: Zero preamble, zero filler. Lead immediately with decisive verdict, tactical roadmap, and deployable assets.', undefined, true],
+  ['/sentinel', 'QA Stress Checklist', 'Admin', 'Pre-launch production audit matrix & edge-case checks.', 'Run a comprehensive production QA checklist covering Auth/RBAC, Failover, Mobile viewport, Error states, and Export integrity.', undefined, true],
+];
+
+export const ALL_SLASH_HACKS: SlashCommand[] = COMPACT_HACKS.map(
+  ([command, label, category, description, directive, actionRoute, secret]) => ({
+    command,
+    label,
+    category,
+    description,
+    directive,
+    ...(actionRoute ? { actionRoute } : {}),
+    ...(secret ? { secret: true } : {}),
+  }),
+);
+
+export const PUBLIC_SLASH_HACKS: SlashCommand[] = ALL_SLASH_HACKS.filter((h) => !h.secret);
+export const SECRET_SLASH_HACKS: SlashCommand[] = ALL_SLASH_HACKS.filter((h) => Boolean(h.secret));
